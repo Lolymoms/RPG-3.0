@@ -106,6 +106,7 @@ def print_selection(text, background, background_rect, move_background = False):
         pygame.display.update()
         game_data.clock.tick(60)
 
+# Displays a background that can move depending on a boolean
 def display_background(background, move_background = False):
     background_rectangle = background.get_rect(center = (game_data.screen_rectangle.center))
     if move_background:
