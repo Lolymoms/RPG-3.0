@@ -1,4 +1,5 @@
 import pygame
+from sys import exit
 from Systems import display_systems
 from Systems.game_data import screen, screen_rectangle, text_font
 
@@ -14,7 +15,10 @@ def game_start():
         return ('Game start', 'Player init')
 
 def tutorial():
-    pass
+    pygame.quit()
+    exit()
 
 def player_initialization():
-    pass
+    player_name = display_systems.text_input('What is your name adventurer?', main_menu_background, main_menu_background_rectangle, True)
+    pygame.quit()
+    exit()

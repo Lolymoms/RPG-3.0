@@ -106,6 +106,54 @@ def print_selection(text, background, background_rect, move_background = False):
         pygame.display.update()
         game_data.clock.tick(60)
 
+def text_input(text, background, background_rect, move_background = False):
+    text = split_text(text)
+    player_name = ''
+    blink_time = 0
+    while True:
+            for event in pygame.event.get():
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_ESCAPE:
+                        pygame.quit()
+                        exit()
+                    elif event.key == pygame.K_RETURN:
+                        return player_name
+                    elif event.key == pygame.K_BACKSPACE:
+                        player_name = player_name[:-1]
+                elif event.type == pygame.TEXTINPUT:
+                    if len(player_name) <= 10:
+                        player_name += event.text
+
+            blink_time += 1
+    
+            # Draws the background. Moves it if selected
+            if move_background:
+                offset_x = (sin(pygame.time.get_ticks() / 1400) * 50)
+                offset_y = (cos(pygame.time.get_ticks() / 1300) * 50)
+                background_rect.centerx = (game_data.screen_rectangle.centerx + offset_x)
+                background_rect.centery = (game_data.screen_rectangle.centery + offset_y)
+            game_data.screen.blit(background, background_rect)
+
+            # Draws text
+            for sentence, separation, font, selection in text:
+                text_printing = font.render(sentence, True, 'White')
+                text_printing_rectangle = text_printing.get_rect(topleft = (10, separation))
+                game_data.screen.blit(text_printing, text_printing_rectangle)
+
+            text_printing = font.render(player_name, True, 'White')
+            text_printing_rectangle = text_printing.get_rect(topleft = (10, (separation + font.get_linesize())))
+            last_letter_rectangle = pygame.Rect((text_printing_rectangle.topright), (font.size('M')[0], text_printing_rectangle.height))
+            if blink_time < 32:
+                pygame.draw.rect(game_data.screen, (255, 255, 255), last_letter_rectangle)
+            game_data.screen.blit(text_printing, text_printing_rectangle)
+
+            if blink_time >= 60:
+                blink_time = 0
+            
+            # Updates the screen and limits FPS to 60
+            pygame.display.update()
+            game_data.clock.tick(60)
+
 # Displays a background that can move depending on a boolean
 def display_background(background, move_background = False):
     background_rectangle = background.get_rect(center = (game_data.screen_rectangle.center))
